@@ -1,0 +1,1274 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #51251f;
+  background: #f7edda;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ivory: #fff7e8;
+  --paper: #f5e8cf;
+  --gold: #ad803b;
+  --gold-light: #d9b66f;
+  --maroon: #641f25;
+  --ink: #51251f;
+  --green: #304b38;
+  --saffron: #c17b16;
+  --rose: #8d2938;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(206, 165, 91, .13), transparent 35%),
+    radial-gradient(ellipse at 90% 90%, rgba(115, 42, 42, .08), transparent 35%),
+    #f7edda;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+/* ENVELOPE INTRO */
+
+.envelope-screen {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 30px 18px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255,255,255,.92), transparent 42%),
+    linear-gradient(135deg, #f4e4c6, #fff8e9 48%, #ead5ad);
+}
+
+.envelope-screen::before,
+.envelope-screen::after {
+  content: "❧";
+  position: absolute;
+  color: rgba(159, 112, 43, .24);
+  font-size: clamp(130px, 27vw, 260px);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.envelope-screen::before {
+  top: -35px;
+  left: -38px;
+  transform: rotate(-35deg);
+}
+
+.envelope-screen::after {
+  right: -35px;
+  bottom: -55px;
+  transform: rotate(145deg);
+}
+
+.envelope-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .55);
+  filter: blur(65px);
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+.envelope-intro {
+  width: min(100%, 440px);
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  animation: riseIn 1s ease both;
+}
+
+.eyebrow,
+.open-hint,
+.tiny-note {
+  text-transform: uppercase;
+  letter-spacing: 2.4px;
+  color: #8c6838;
+}
+
+.eyebrow {
+  font-size: 11px;
+  margin: 0 0 24px;
+}
+
+.envelope {
+  width: min(84vw, 340px);
+  height: 238px;
+  position: relative;
+  cursor: pointer;
+  perspective: 1000px;
+  filter: drop-shadow(0 15px 18px rgba(82, 45, 22, .18));
+  transition: transform .35s ease, filter .35s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 20px 22px rgba(82, 45, 22, .22));
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #e8ca91, #d5ae6c);
+  border: 1px solid #b58a49;
+  box-shadow: inset 0 0 0 6px rgba(255, 248, 229, .18);
+}
+
+.envelope-letter {
+  position: absolute;
+  z-index: 1;
+  left: 8%;
+  right: 8%;
+  top: 9px;
+  height: 205px;
+  padding: 18px 10px;
+  background: linear-gradient(145deg, #fffaf0, #f4e7ce);
+  border: 1px solid #d2b579;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: inset 0 0 0 4px rgba(174, 128, 59, .08);
+  transition: transform .7s ease;
+}
+
+.letter-bismillah {
+  font-size: 27px;
+  color: #a4772f;
+}
+
+.letter-small {
+  font-family: 'Playfair Display', serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: #8b6536;
+}
+
+.letter-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+  color: var(--maroon);
+}
+
+.letter-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #94703d;
+}
+
+.envelope-flap {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 125px;
+  background: linear-gradient(145deg, #f1d9a8, #d6b16e);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+  backface-visibility: hidden;
+}
+
+.envelope-front {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #e9cb91, #d6b16e);
+  clip-path: polygon(0 0, 50% 53%, 100% 0, 100% 100%, 0 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 23px;
+}
+
+.envelope-front::before,
+.envelope-front::after {
+  content: none;
+}
+
+.envelope-border {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(130, 84, 31, .38);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.wax-seal {
+  position: absolute;
+  z-index: 5;
+  top: 91px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 53px;
+  height: 53px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7e8c8;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  background: radial-gradient(circle at 35% 30%, #943c3b, #641d25 75%);
+  border: 3px double #d5b16a;
+  box-shadow:
+    0 3px 8px rgba(75, 25, 22, .3),
+    inset 0 0 0 3px rgba(255,255,255,.08);
+}
+
+.wax-seal span {
+  font-size: 10px;
+  margin: 0 2px;
+}
+
+.envelope-front-text {
+  position: relative;
+  z-index: 4;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #76512b;
+}
+
+.envelope-front-names {
+  position: relative;
+  z-index: 4;
+  font-family: 'Great Vibes', cursive;
+  font-size: 27px;
+  color: #64242a;
+  margin-top: 2px;
+}
+
+.open-hint {
+  font-size: 11px;
+  margin: 30px 0 12px;
+}
+
+.open-button {
+  padding: 13px 28px;
+  color: #fff6e6;
+  background: linear-gradient(120deg, #713039, #4d1e25);
+  border: 1px solid #c8a15b;
+  border-radius: 2px;
+  letter-spacing: 1.5px;
+  font-size: 12px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(77, 30, 37, .2);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.open-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(77, 30, 37, .28);
+}
+
+.button-sparkle {
+  color: #e4c17a;
+  padding: 0 8px;
+}
+
+.tiny-note {
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 14px;
+  text-transform: none;
+}
+
+.envelope-corner {
+  position: absolute;
+  color: rgba(133, 89, 38, .45);
+  font-size: 70px;
+  bottom: 20px;
+}
+
+.corner-left {
+  left: 15px;
+  transform: rotate(-30deg);
+}
+
+.corner-right {
+  right: 15px;
+  transform: scaleX(-1) rotate(-30deg);
+}
+
+/* OPENING TRANSITION */
+
+.opening-transition {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #f2e1c1;
+  animation: fadeAway .9s ease 0s forwards;
+  pointer-events: none;
+}
+
+.transition-card {
+  width: min(80vw, 330px);
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  background: #fff5e2;
+  border: 5px double #b78a43;
+  color: #6b292a;
+  box-shadow: 0 20px 50px rgba(75, 40, 22, .2);
+  animation: cardReveal .9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.transition-card span:first-child {
+  font-size: 36px;
+  color: #a87a31;
+}
+
+.transition-card span:last-child {
+  font-family: 'Great Vibes', cursive;
+  font-size: 35px;
+}
+
+@keyframes fadeAway {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes cardReveal {
+  from { transform: scale(.7) rotateY(-25deg); opacity: 0; }
+  to { transform: scale(1) rotateY(0); opacity: 1; }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(.92); opacity: .6; }
+  50% { transform: scale(1.12); opacity: .95; }
+}
+
+/* INVITATION PAGE */
+
+.invitation-page {
+  min-height: 100vh;
+  padding: 18px 14px 34px;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(234, 178, 62, .16), transparent 32%),
+    radial-gradient(ellipse at 88% 62%, rgba(135, 44, 58, .1), transparent 34%),
+    radial-gradient(ellipse at 45% 100%, rgba(59, 104, 66, .08), transparent 36%),
+    #f6ecd9;
+}
+
+.page-content {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  animation: pageArrive .9s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.hero-card {
+  position: relative;
+  padding: 9px;
+  background: linear-gradient(135deg, #b88942, #e1c27e, #9d6d2e);
+  box-shadow: 0 15px 40px rgba(84, 49, 25, .16);
+}
+
+.hero-frame {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 25px clamp(14px, 5vw, 46px) 27px;
+  background:
+    radial-gradient(circle at 0 0, rgba(255,255,255,.75), transparent 35%),
+    radial-gradient(circle at 100% 100%, rgba(212,177,111,.16), transparent 35%),
+    linear-gradient(145deg, #fff8e9, #f2e2c4);
+  border: 1px solid rgba(116, 76, 32, .7);
+  box-shadow: inset 0 0 0 5px rgba(177, 132, 60, .13);
+}
+
+.hero-frame::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(173, 128, 59, .45);
+  pointer-events: none;
+}
+
+.floral {
+  position: absolute;
+  color: rgba(151, 102, 39, .32);
+  font-size: 55px;
+  pointer-events: none;
+  animation: floralFloat 6s ease-in-out infinite;
+}
+
+.floral-top-left {
+  top: 4px;
+  left: 5px;
+}
+
+.floral-top-right {
+  top: 4px;
+  right: 5px;
+  animation-delay: -2s;
+}
+
+.floral-bottom-left {
+  bottom: 4px;
+  left: 5px;
+  animation-delay: -3s;
+}
+
+.floral-bottom-right {
+  bottom: 4px;
+  right: 5px;
+  animation-delay: -1s;
+}
+
+@keyframes floralFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+.bismillah {
+  position: relative;
+  margin: 0 0 3px;
+  color: #a4752d;
+  font-size: clamp(32px, 8vw, 43px);
+  line-height: 1.4;
+}
+
+.ornament {
+  color: #b28a49;
+  letter-spacing: 5px;
+  font-size: 17px;
+  margin: 7px auto 12px;
+}
+
+.invitation-kicker,
+.presence-line {
+  position: relative;
+  font-family: 'Playfair Display', Georgia, serif;
+  text-transform: uppercase;
+  line-height: 1.65;
+  letter-spacing: .7px;
+  font-size: clamp(10px, 2.8vw, 13px);
+  color: #622a29;
+}
+
+.invitation-kicker {
+  margin: 8px 0 9px;
+}
+
+.bride-name,
+.groom-name {
+  position: relative;
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  color: #641f25;
+  line-height: 1.15;
+  margin: 3px 0 0;
+  text-shadow: 0 1px 0 rgba(255,255,255,.7);
+}
+
+.bride-name {
+  font-size: clamp(47px, 12vw, 76px);
+}
+
+.groom-name {
+  font-size: clamp(42px, 10.5vw, 68px);
+}
+
+.family-line {
+  position: relative;
+  color: #63332a;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(10px, 2.7vw, 13px);
+  line-height: 1.45;
+  margin: 0 auto;
+}
+
+.qualification {
+  position: relative;
+  display: block;
+  color: #9b733a;
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.and-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 9px auto;
+  color: #a77b37;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.and-divider span {
+  height: 1px;
+  width: min(20%, 90px);
+  background: linear-gradient(90deg, transparent, #b38b4b);
+}
+
+.and-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.presence-line {
+  margin: 7px auto 12px;
+}
+
+.date-ribbon {
+  position: relative;
+  width: min(100%, 260px);
+  margin: 14px auto 0;
+  padding: 9px 12px;
+  border-top: 1px solid #b68b49;
+  border-bottom: 1px solid #b68b49;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #672b29;
+}
+
+.date-day,
+.date-month {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.date-ribbon strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1;
+  color: #7a302b;
+}
+
+.hijri-date {
+  color: #9a753c;
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+.insha {
+  font-family: 'Great Vibes', cursive;
+  font-size: 24px;
+  color: #8a5b30;
+  margin: 0;
+}
+
+/* SECTION STYLES */
+
+.section-wrap {
+  margin: 19px 0 0;
+  animation: sectionArrive .7s ease both;
+}
+
+@keyframes pageArrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sectionArrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes weddingGlow {
+  0%, 100% { background-size: 100% 100%; }
+  50% { background-size: 120% 115%; }
+}
+
+@keyframes pinBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.wedding-section {
+  animation-delay: .12s;
+}
+
+.events-section {
+  animation-delay: .24s;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section-kicker {
+  text-transform: uppercase;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--saffron);
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(25px, 6vw, 34px);
+  font-weight: 500;
+  color: var(--rose);
+  margin: 3px 0 0;
+}
+
+.section-heading .ornament {
+  color: #c38b28;
+  margin: 0 auto;
+  font-size: 14px;
+}
+
+.pre-wedding-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px clamp(16px, 4vw, 38px);
+  align-items: start;
+}
+
+.event-card {
+  min-width: 0;
+  padding: 0;
+  color: var(--ink);
+  animation: sectionArrive .6s ease both;
+}
+
+.event-card:nth-child(2) {
+  animation-delay: .12s;
+}
+
+.event-symbol {
+  flex: 0 0 auto;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--saffron);
+  transition: transform .35s ease, color .35s ease;
+}
+
+.mehendi .event-symbol {
+  color: #347149;
+}
+
+.event-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 8px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color .25s ease, transform .25s ease;
+}
+
+.event-toggle:hover {
+  color: var(--rose);
+}
+
+.event-toggle:hover .event-symbol {
+  transform: rotate(-12deg) scale(1.12);
+}
+
+.event-toggle:focus-visible {
+  outline: 2px solid #c38b28;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.event-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(15px, 3.8vw, 19px);
+  font-weight: 500;
+  text-align: left;
+}
+
+.event-toggle-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  border-radius: 50%;
+  color: var(--rose);
+  background: rgba(141, 41, 56, .08);
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  transition: transform .3s ease, background .3s ease;
+}
+
+.event-toggle[aria-expanded="true"] .event-toggle-icon {
+  transform: rotate(180deg);
+  background: rgba(193, 123, 22, .15);
+}
+
+.event-details {
+  max-height: 0;
+  overflow: hidden;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: max-height .45s ease, opacity .3s ease, transform .3s ease;
+}
+
+.event-details.is-expanded {
+  max-height: 180px;
+  padding: 2px 8px 12px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.event-date {
+  color: var(--rose);
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 3px 0;
+}
+
+.event-hijri {
+  color: #8b693d;
+  font-size: 13px;
+  margin: 3px 0;
+}
+
+.event-venue {
+  color: #347149;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.event-description {
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.4;
+  margin: 4px 0 0;
+  color: #725b40;
+}
+
+/* NIKAH & VALIMA */
+
+.wedding-card {
+  padding: 10px 12px 18px;
+  text-align: center;
+  color: #5c2925;
+  background: radial-gradient(ellipse at 50% 5%, rgba(235, 192, 106, .2), transparent 70%);
+  animation: weddingGlow 5s ease-in-out infinite;
+}
+
+.wedding-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--saffron);
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.wedding-date strong {
+  font-size: clamp(58px, 12vw, 76px);
+  line-height: 1;
+  font-weight: 500;
+  color: var(--rose);
+  text-shadow: 0 4px 18px rgba(141, 41, 56, .12);
+}
+
+.wedding-timings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  max-width: 560px;
+  margin: 18px auto;
+}
+
+.timing-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.timing-icon {
+  color: var(--saffron);
+  font-size: 27px;
+  transition: transform .35s ease;
+}
+
+.timing-row:hover .timing-icon {
+  transform: rotate(18deg) scale(1.12);
+}
+
+.timing-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  color: var(--rose);
+  margin: 0 0 3px;
+}
+
+.timing-time {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.wedding-venue {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.venue-icon {
+  display: inline-block;
+  font-size: 30px;
+  color: #347149;
+  animation: pinBob 2.8s ease-in-out infinite;
+}
+
+.venue-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #347149;
+  margin: 2px 0 4px;
+}
+
+.wedding-venue p {
+  margin: 1px 0;
+}
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 9px 15px;
+  color: #fff5e1;
+  background: linear-gradient(120deg, #8d2938, #64212d);
+  border: 0;
+  border-radius: 30px;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: 'Playfair Display', serif;
+  font-size: 10px;
+  box-shadow: 0 5px 14px rgba(100, 33, 45, .2);
+  transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.map-link:hover {
+  background: linear-gradient(120deg, #a73748, #76323a);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(100, 33, 45, .28);
+}
+
+/* FAMILY CARD */
+
+.family-card {
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.family-intro {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #9a743e;
+  margin: 0 0 10px;
+}
+
+.family-names p {
+  color: #672a2a;
+  font-size: 16px;
+  margin: 4px 0;
+}
+
+.minna {
+  font-size: 11px;
+  color: #94703b;
+  margin-top: 13px;
+}
+
+.minna span {
+  color: #8b3030;
+}
+
+.minna-name {
+  font-family: 'Playfair Display', serif;
+  color: #672a2a;
+  font-size: 15px;
+  margin: 2px 0;
+}
+
+.family-card .ornament {
+  margin: 10px auto 5px;
+}
+
+.dua {
+  max-width: 430px;
+  margin: 0 auto;
+  color: #795b35;
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.page-footer {
+  text-align: center;
+  padding: 24px 10px 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  color: #946f37;
+}
+
+.page-footer p {
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+
+.page-footer span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.footer-heart {
+  margin-top: 6px;
+  font-size: 19px !important;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  border: 1px solid #c39a55;
+  color: #fff5e3;
+  background: #692a2e;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(60, 30, 20, .2);
+  transition: transform .2s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 520px) {
+  .invitation-page {
+    padding: 12px 9px 30px;
+  }
+
+  .hero-card {
+    padding: 5px;
+  }
+
+  .hero-frame {
+    padding: 20px 13px 21px;
+  }
+
+  .floral {
+    font-size: 38px;
+  }
+
+  .section-wrap {
+    margin-top: 17px;
+  }
+
+  .pre-wedding-grid {
+    gap: 4px 10px;
+  }
+
+  .event-toggle {
+    gap: 7px;
+    padding: 11px 4px;
+  }
+
+  .wedding-card {
+    padding: 8px 5px 14px;
+  }
+
+  .wedding-timings {
+    gap: 12px 6px;
+  }
+
+  .timing-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .timing-time {
+    font-size: 14px;
+  }
+
+  .family-card {
+    padding: 10px 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pre-wedding-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wedding-timings {
+    grid-template-columns: 1fr;
+  }
+
+  .timing-row {
+    flex-direction: row;
+  }
+
+  .bride-name {
+    font-size: 44px;
+  }
+
+  .groom-name {
+    font-size: 39px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.envelope.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.is-opening .wax-seal {
+  animation: sealLift .45s ease forwards;
+}
+
+.envelope.is-opening .envelope-letter {
+  animation: letterRise .7s ease .15s forwards;
+}
+
+@keyframes sealLift {
+  to {
+    opacity: 0;
+    transform: translateX(-50%) scale(.7);
+  }
+}
+
+@keyframes letterRise {
+  to {
+    transform: translateY(-45px);
+  }
+}
+
+
+/* CLEAN PREMIUM ENVELOPE */
+
+.envelope {
+  width: min(84vw, 340px);
+  height: 238px;
+  position: relative;
+  cursor: pointer;
+  perspective: 1000px;
+  filter: drop-shadow(0 15px 18px rgba(82, 45, 22, .18));
+  overflow: visible;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #e8ca91, #d5ae6c);
+  border: 1px solid #b58a49;
+}
+
+.envelope-letter {
+  position: absolute;
+  z-index: 2;
+  left: 8%;
+  right: 8%;
+  top: 8px;
+  height: 210px;
+  background: #fff8e9;
+  border: 1px solid #d2b579;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform .8s ease;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #e9cc96, #d9b575);
+  border: 1px solid rgba(160, 115, 49, .5);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 22px;
+  overflow: hidden;
+  clip-path: none;
+  transition: transform .7s ease, opacity .7s ease;
+}
+
+.envelope-front::before,
+.envelope-front::after {
+  content: none !important;
+}
+
+.envelope-border {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(130, 84, 31, .3);
+  border-radius: 4px;
+}
+
+.envelope-front-text,
+.envelope-front-names {
+  position: relative;
+  z-index: 2;
+}
+
+.envelope-front-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #76512b;
+}
+
+.envelope-front-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px;
+  color: #64242a;
+  margin-top: 3px;
+}
+
+/* Rounded envelope flap */
+
+.envelope-flap {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 115px;
+  background: linear-gradient(145deg, #f0d8a7, #d9b575);
+  border: 1px solid rgba(160, 115, 49, .45);
+  border-radius: 8px 8px 18px 18px;
+  clip-path: none;
+  transform-origin: top center;
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+  box-shadow: 0 4px 8px rgba(100, 65, 25, .08);
+}
+
+/* Separate wax seal */
+
+.wax-seal {
+  position: absolute;
+  z-index: 6;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #f7e8c8;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  background: radial-gradient(circle at 35% 30%, #943c3b, #641d25 75%);
+  border: 3px double #d5b16a;
+  box-shadow: 0 4px 10px rgba(75, 25, 22, .3);
+}
+
+.wax-seal span {
+  font-size: 10px;
+  margin: 0 2px;
+}
+
+/* Opening animation */
+
+.envelope.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.is-opening .wax-seal {
+  animation: sealLift .45s ease forwards;
+}
+
+.envelope.is-opening .envelope-front {
+  transform: translateY(100px);
+  opacity: 0;
+}
+
+.envelope.is-opening .envelope-letter {
+  transform: translateY(-45px);
+}
+
+@keyframes sealLift {
+  to {
+    opacity: 0;
+    transform: translateX(-50%) scale(.65);
+  }
+}
