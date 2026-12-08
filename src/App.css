@@ -1,6 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
 :root {
   font-family: 'Cormorant Garamond', Georgia, serif;
   color: #51251f;
@@ -43,6 +41,26 @@ a {
 
 button {
   font: inherit;
+}
+
+.language-en {
+  font-family: 'Lato', sans-serif;
+}
+
+.language-kn {
+  font-family: 'Noto Sans Kannada', sans-serif;
+}
+
+.language-kn *:not(.arabic-calligraphy) {
+  font-family: 'Noto Sans Kannada', sans-serif;
+}
+
+.language-en .language-toggle {
+  font-family: 'Noto Sans Kannada', sans-serif;
+}
+
+.arabic-calligraphy {
+  font-family: 'Poppins', sans-serif;
 }
 
 /* ENVELOPE INTRO */
@@ -102,6 +120,11 @@ button {
   animation: riseIn 1s ease both;
 }
 
+.envelope-language-toggle {
+  align-self: flex-end;
+  margin: 0 0 6px;
+}
+
 .eyebrow,
 .open-hint,
 .tiny-note {
@@ -115,47 +138,9 @@ button {
   margin: 0 0 24px;
 }
 
-.envelope {
-  width: min(84vw, 340px);
-  height: 238px;
-  position: relative;
-  cursor: pointer;
-  perspective: 1000px;
-  filter: drop-shadow(0 15px 18px rgba(82, 45, 22, .18));
-  transition: transform .35s ease, filter .35s ease;
-}
-
 .envelope:hover {
   transform: translateY(-4px);
   filter: drop-shadow(0 20px 22px rgba(82, 45, 22, .22));
-}
-
-.envelope-back {
-  position: absolute;
-  inset: 0;
-  border-radius: 7px;
-  background: linear-gradient(145deg, #e8ca91, #d5ae6c);
-  border: 1px solid #b58a49;
-  box-shadow: inset 0 0 0 6px rgba(255, 248, 229, .18);
-}
-
-.envelope-letter {
-  position: absolute;
-  z-index: 1;
-  left: 8%;
-  right: 8%;
-  top: 9px;
-  height: 205px;
-  padding: 18px 10px;
-  background: linear-gradient(145deg, #fffaf0, #f4e7ce);
-  border: 1px solid #d2b579;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  box-shadow: inset 0 0 0 4px rgba(174, 128, 59, .08);
-  transition: transform .7s ease;
 }
 
 .letter-bismillah {
@@ -182,92 +167,6 @@ button {
   font-size: 11px;
   letter-spacing: 2px;
   color: #94703d;
-}
-
-.envelope-flap {
-  position: absolute;
-  z-index: 2;
-  inset: 0 0 auto;
-  height: 125px;
-  background: linear-gradient(145deg, #f1d9a8, #d6b16e);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
-  backface-visibility: hidden;
-}
-
-.envelope-front {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 7px;
-  background: linear-gradient(145deg, #e9cb91, #d6b16e);
-  clip-path: polygon(0 0, 50% 53%, 100% 0, 100% 100%, 0 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  padding-bottom: 23px;
-}
-
-.envelope-front::before,
-.envelope-front::after {
-  content: none;
-}
-
-.envelope-border {
-  position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(130, 84, 31, .38);
-  border-radius: 4px;
-  pointer-events: none;
-}
-
-.wax-seal {
-  position: absolute;
-  z-index: 5;
-  top: 91px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 53px;
-  height: 53px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #f7e8c8;
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  background: radial-gradient(circle at 35% 30%, #943c3b, #641d25 75%);
-  border: 3px double #d5b16a;
-  box-shadow:
-    0 3px 8px rgba(75, 25, 22, .3),
-    inset 0 0 0 3px rgba(255,255,255,.08);
-}
-
-.wax-seal span {
-  font-size: 10px;
-  margin: 0 2px;
-}
-
-.envelope-front-text {
-  position: relative;
-  z-index: 4;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #76512b;
-}
-
-.envelope-front-names {
-  position: relative;
-  z-index: 4;
-  font-family: 'Great Vibes', cursive;
-  font-size: 27px;
-  color: #64242a;
-  margin-top: 2px;
 }
 
 .open-hint {
@@ -481,7 +380,7 @@ button {
 .invitation-kicker,
 .presence-line {
   position: relative;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Lato', sans-serif;
   text-transform: uppercase;
   line-height: 1.65;
   letter-spacing: .7px;
@@ -496,8 +395,8 @@ button {
 .bride-name,
 .groom-name {
   position: relative;
-  font-family: 'Great Vibes', cursive;
-  font-weight: 400;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
   color: #641f25;
   line-height: 1.15;
   margin: 3px 0 0;
@@ -505,17 +404,17 @@ button {
 }
 
 .bride-name {
-  font-size: clamp(47px, 12vw, 76px);
+  font-size: clamp(30px, 8vw, 58px);
 }
 
 .groom-name {
-  font-size: clamp(42px, 10.5vw, 68px);
+  font-size: clamp(27px, 7.2vw, 53px);
 }
 
 .family-line {
   position: relative;
   color: #63332a;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Lato', sans-serif;
   font-size: clamp(10px, 2.7vw, 13px);
   line-height: 1.45;
   margin: 0 auto;
@@ -614,16 +513,6 @@ button {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes weddingGlow {
-  0%, 100% { background-size: 100% 100%; }
-  50% { background-size: 120% 115%; }
-}
-
-@keyframes pinBob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
-}
-
 .wedding-section {
   animation-delay: .12s;
 }
@@ -659,134 +548,196 @@ button {
   font-size: 14px;
 }
 
-.pre-wedding-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px clamp(16px, 4vw, 38px);
-  align-items: start;
+.celebration-card {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 5vw, 42px) 20px;
+  text-align: center;
+  background:
+    linear-gradient(90deg, rgba(225, 173, 49, .10), transparent 38%, transparent 62%, rgba(62, 129, 72, .10)),
+    transparent;
+  border-top: 1px solid rgba(173, 128, 59, .22);
+  border-bottom: 1px solid rgba(173, 128, 59, .22);
+  animation: sectionArrive .65s ease both;
 }
 
-.event-card {
-  min-width: 0;
-  padding: 0;
-  color: var(--ink);
-  animation: sectionArrive .6s ease both;
+.language-toggle {
+  min-width: 62px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid rgba(173, 128, 59, .32);
+  border-radius: 999px;
+  color: #6f4827;
+  background: rgba(255, 248, 233, .72);
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color .25s ease, border-color .25s ease, transform .25s ease;
 }
 
-.event-card:nth-child(2) {
-  animation-delay: .12s;
+.language-toggle:hover {
+  color: var(--rose);
+  border-color: rgba(141, 41, 56, .45);
+  transform: translateY(-1px);
 }
 
-.event-symbol {
-  flex: 0 0 auto;
-  font-size: 22px;
+.language-toggle:focus-visible {
+  outline: 2px solid #c38b28;
+  outline-offset: 3px;
+}
+
+.utility-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 2px 8px;
+}
+
+.music-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid rgba(173, 128, 59, .32);
+  border-radius: 999px;
+  color: #6f4827;
+  background: rgba(255, 248, 233, .72);
+  font-size: 11px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color .25s ease, border-color .25s ease, transform .25s ease;
+}
+
+.music-toggle:hover {
+  color: var(--rose);
+  border-color: rgba(141, 41, 56, .45);
+  transform: translateY(-1px);
+}
+
+.music-toggle[aria-pressed="true"] {
+  color: var(--rose);
+  border-color: rgba(141, 41, 56, .45);
+  background: rgba(141, 41, 56, .06);
+}
+
+.music-toggle:focus-visible {
+  outline: 2px solid #c38b28;
+  outline-offset: 3px;
+}
+
+.music-toggle span {
+  color: var(--rose);
+  font-size: 16px;
   line-height: 1;
-  color: var(--saffron);
-  transition: transform .35s ease, color .35s ease;
 }
 
-.mehendi .event-symbol {
-  color: #347149;
+.music-status {
+  flex-basis: 100%;
+  color: #76512b;
+  font-size: 11px;
+  text-align: right;
 }
 
-.event-toggle {
-  width: 100%;
+.celebration-ornament {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 12px 8px;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  transition: color .25s ease, transform .25s ease;
+  gap: 12px;
+  margin: 4px 0 8px;
+  font-size: 22px;
 }
 
-.event-toggle:hover {
-  color: var(--rose);
+.celebration-yellow {
+  color: #d29a24;
+  animation: gentleFloat 3.2s ease-in-out infinite;
 }
 
-.event-toggle:hover .event-symbol {
-  transform: rotate(-12deg) scale(1.12);
-}
-
-.event-toggle:focus-visible {
-  outline: 2px solid #c38b28;
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.event-title {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(15px, 3.8vw, 19px);
-  font-weight: 500;
-  text-align: left;
-}
-
-.event-toggle-icon {
-  flex: 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin-left: auto;
-  border-radius: 50%;
-  color: var(--rose);
-  background: rgba(141, 41, 56, .08);
-  font-family: 'Playfair Display', serif;
-  font-size: 19px;
-  transition: transform .3s ease, background .3s ease;
-}
-
-.event-toggle[aria-expanded="true"] .event-toggle-icon {
-  transform: rotate(180deg);
-  background: rgba(193, 123, 22, .15);
-}
-
-.event-details {
-  max-height: 0;
-  overflow: hidden;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(-5px);
-  transition: max-height .45s ease, opacity .3s ease, transform .3s ease;
-}
-
-.event-details.is-expanded {
-  max-height: 180px;
-  padding: 2px 8px 12px;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.event-date {
-  color: var(--rose);
-  font-family: 'Playfair Display', serif;
-  font-size: 15px;
-  font-weight: 600;
-  margin: 3px 0;
-}
-
-.event-hijri {
-  color: #8b693d;
-  font-size: 13px;
-  margin: 3px 0;
-}
-
-.event-venue {
+.celebration-green {
   color: #347149;
-  font-family: 'Playfair Display', serif;
-  font-size: 14px;
-  margin: 5px 0;
+  animation: gentleFloat 3.2s ease-in-out -1.6s infinite;
 }
 
-.event-description {
+.celebration-divider {
+  color: #b58a48;
+  font-size: 18px;
+}
+
+.celebration-description {
+  max-width: 520px;
+  margin: 0 auto 16px;
+  color: #6d5234;
+  font-size: clamp(14px, 3.5vw, 17px);
+  line-height: 1.65;
+}
+
+.celebration-names {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.celebration-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.celebration-name span {
+  font-size: 20px;
+}
+
+.celebration-name p {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(15px, 3.7vw, 19px);
+  font-weight: 600;
+}
+
+.haldi-name {
+  color: #a46f16;
+}
+
+.mehendi-name {
+  color: #347149;
+}
+
+.celebration-ampersand {
+  color: var(--rose);
+  font-family: 'Great Vibes', cursive;
+  font-size: 25px;
+}
+
+.celebration-location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 13px 0 0;
+  color: #76512b;
+  font-family: 'Playfair Display', serif;
   font-size: 13px;
-  font-style: italic;
-  line-height: 1.4;
-  margin: 4px 0 0;
-  color: #725b40;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.celebration-location span {
+  color: var(--rose);
+  font-size: 18px;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-4px) rotate(5deg); }
 }
 
 /* NIKAH & VALIMA */
@@ -796,7 +747,6 @@ button {
   text-align: center;
   color: #5c2925;
   background: radial-gradient(ellipse at 50% 5%, rgba(235, 192, 106, .2), transparent 70%);
-  animation: weddingGlow 5s ease-in-out infinite;
 }
 
 .wedding-date {
@@ -864,7 +814,11 @@ button {
   display: inline-block;
   font-size: 30px;
   color: #347149;
-  animation: pinBob 2.8s ease-in-out infinite;
+  transition: transform .25s ease;
+}
+
+.wedding-venue:hover .venue-icon {
+  transform: translateY(-2px);
 }
 
 .venue-name {
@@ -912,7 +866,7 @@ button {
 }
 
 .family-intro {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Lato', sans-serif;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -926,25 +880,8 @@ button {
   margin: 4px 0;
 }
 
-.minna {
-  font-size: 11px;
-  color: #94703b;
-  margin-top: 13px;
-}
-
-.minna span {
-  color: #8b3030;
-}
-
-.minna-name {
-  font-family: 'Playfair Display', serif;
-  color: #672a2a;
-  font-size: 15px;
-  margin: 2px 0;
-}
-
 .family-card .ornament {
-  margin: 10px auto 5px;
+  margin: 7px auto 5px;
 }
 
 .dua {
@@ -1024,13 +961,20 @@ button {
     margin-top: 17px;
   }
 
-  .pre-wedding-grid {
-    gap: 4px 10px;
+  .celebration-card {
+    padding: 22px 12px 17px;
   }
 
-  .event-toggle {
-    gap: 7px;
-    padding: 11px 4px;
+  .celebration-names {
+    gap: 5px;
+  }
+
+  .celebration-name {
+    gap: 4px;
+  }
+
+  .celebration-name p {
+    line-height: 1.25;
   }
 
   .wedding-card {
@@ -1056,8 +1000,9 @@ button {
 }
 
 @media (max-width: 360px) {
-  .pre-wedding-grid {
+  .celebration-names {
     grid-template-columns: 1fr;
+    gap: 4px;
   }
 
   .wedding-timings {
@@ -1068,13 +1013,6 @@ button {
     flex-direction: row;
   }
 
-  .bride-name {
-    font-size: 44px;
-  }
-
-  .groom-name {
-    font-size: 39px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1088,32 +1026,6 @@ button {
   }
 }
 
-.envelope.is-opening .envelope-flap {
-  transform: rotateX(180deg);
-}
-
-.envelope.is-opening .wax-seal {
-  animation: sealLift .45s ease forwards;
-}
-
-.envelope.is-opening .envelope-letter {
-  animation: letterRise .7s ease .15s forwards;
-}
-
-@keyframes sealLift {
-  to {
-    opacity: 0;
-    transform: translateX(-50%) scale(.7);
-  }
-}
-
-@keyframes letterRise {
-  to {
-    transform: translateY(-45px);
-  }
-}
-
-
 /* CLEAN PREMIUM ENVELOPE */
 
 .envelope {
@@ -1124,6 +1036,12 @@ button {
   perspective: 1000px;
   filter: drop-shadow(0 15px 18px rgba(82, 45, 22, .18));
   overflow: visible;
+  transition: transform .35s ease, filter .35s ease;
+}
+
+.envelope:focus-visible {
+  outline: 3px solid #a4772f;
+  outline-offset: 7px;
 }
 
 .envelope-back {
@@ -1142,6 +1060,7 @@ button {
   right: 8%;
   top: 8px;
   height: 210px;
+  padding: 18px 10px;
   background: #fff8e9;
   border: 1px solid #d2b579;
   display: flex;
@@ -1149,6 +1068,7 @@ button {
   align-items: center;
   justify-content: center;
   gap: 7px;
+  box-shadow: inset 0 0 0 4px rgba(174, 128, 59, .08);
   transition: transform .8s ease;
 }
 
@@ -1171,7 +1091,7 @@ button {
 
 .envelope-front::before,
 .envelope-front::after {
-  content: none !important;
+  content: none;
 }
 
 .envelope-border {
@@ -1179,6 +1099,7 @@ button {
   inset: 7px;
   border: 1px solid rgba(130, 84, 31, .3);
   border-radius: 4px;
+  pointer-events: none;
 }
 
 .envelope-front-text,
@@ -1200,6 +1121,8 @@ button {
   font-size: 28px;
   color: #64242a;
   margin-top: 3px;
+  line-height: 1.2;
+  text-align: center;
 }
 
 /* Rounded envelope flap */
@@ -1217,6 +1140,7 @@ button {
   clip-path: none;
   transform-origin: top center;
   transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+  backface-visibility: hidden;
   box-shadow: 0 4px 8px rgba(100, 65, 25, .08);
 }
 
@@ -1240,6 +1164,7 @@ button {
   background: radial-gradient(circle at 35% 30%, #943c3b, #641d25 75%);
   border: 3px double #d5b16a;
   box-shadow: 0 4px 10px rgba(75, 25, 22, .3);
+  transition: opacity .45s ease, transform .45s ease;
 }
 
 .wax-seal span {
@@ -1271,4 +1196,41 @@ button {
     opacity: 0;
     transform: translateX(-50%) scale(.65);
   }
+}
+
+.language-kn .bride-name {
+  width: 100%;
+  max-width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  font-size: clamp(23px, 6.6vw, 51px);
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.language-kn .groom-name {
+  width: 100%;
+  max-width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  font-size: clamp(18px, 5.5vw, 44px);
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.language-kn .letter-names {
+  font-size: clamp(20px, 7vw, 28px);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.language-kn .envelope-front-names {
+  font-size: clamp(17px, 6vw, 23px);
+  line-height: 1.3;
 }
