@@ -36,7 +36,10 @@ const translations = {
     weekday: "SATURDAY",
     month: "DECEMBER",
     hijriDate: "17 Rajab 1448 Hijri",
-    inshaAllah: "In shaa Allah",
+    inshaAllah: "إن شاء الله",
+    dateRevealHint: "A special day awaits... Tap to reveal",
+    dateRevealLabel: "Reveal the wedding date",
+    dateRevealedLabel: "Wedding date revealed: Saturday, December 26, 2026",
     weddingDay: "The wedding day",
     nikahValima: "Nikah & Valima",
     nikah: "Nikah Ceremony",
@@ -47,7 +50,7 @@ const translations = {
     gate: "Gate No. 5, Palace Grounds",
     road: "Bellary Road, Jayamahal",
     city: "Bengaluru – 560006",
-    mapLink: "Click here to open map",
+    mapLink: "View Location",
     preWeddingKicker: "Before the wedding day",
     preWeddingTitle: "Pre-Wedding Celebrations",
     preWeddingDescription:
@@ -74,7 +77,7 @@ const translations = {
     musicOn: "On",
   },
   kn: {
-    brideName: "ಶಮೀಮ್ ಅಜರೆ",
+    brideName: "ಶಮೀಮ್ ಆಜರೆ",
     groomName: "ಸಯ್ಯದ್ ಶೋಯೆಬ್ ರೋಷನ್",
     coupleNames: "ಶಮೀಮ್ ಮತ್ತು ರೋಷನ್",
     sealBrideInitial: "ಶ",
@@ -93,9 +96,9 @@ const translations = {
       "ಕುಟುಂಬದವರೊಂದಿಗೆ ಸೇರಿ",
       "ನಮ್ಮ ವಿವಾಹ ಸಮಾರಂಭಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ",
     ],
-    brideFamily: "ಶಹಾನಾಜ್ ಮತ್ತು ನಾಸರುದ್ದೀನ್ ಅಜಾರೆ ಅವರ ಪುತ್ರಿ",
+    brideFamily: "ಶಹನಾಜ್ ಮತ್ತು ನಸರುದ್ದೀನ್ ಆಜಾರೆ ಅವರ ಸುಪುತ್ರಿ",
     and: "ಮತ್ತು",
-    groomFamily: "ಜಕಿಯಾ ಮತ್ತು ಸಯ್ಯದ್ ಹಫೀಜ್ ಅವರ ಪುತ್ರ",
+    groomFamily: "ಜಕಿಯಾ ಮತ್ತು ಸಯ್ಯದ್ ಹಫೀಜ್ ಅವರ ಸುಪುತ್ರ",
     presence: [
       "ನಮ್ಮ ವಿವಾಹದ ಶುಭ ಸಂದರ್ಭದಲ್ಲಿ",
       "ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯಿಂದ ನಮ್ಮ ಸಂತೋಷವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",
@@ -103,7 +106,10 @@ const translations = {
     weekday: "ಶನಿವಾರ",
     month: "ಡಿಸೆಂಬರ್",
     hijriDate: "17 ರಜಬ್ 1448 ಹಿಜ್ರಿ",
-    inshaAllah: "ಇನ್ಶಾ ಅಲ್ಲಾಹ್",
+    inshaAllah: "إن شاء الله",
+    dateRevealHint: "ಒಂದು ವಿಶೇಷ ದಿನ ಕಾದಿದೆ... ನೋಡಲು ಸ್ಪರ್ಶಿಸಿ",
+    dateRevealLabel: "ವಿವಾಹದ ದಿನಾಂಕವನ್ನು ನೋಡಿ",
+    dateRevealedLabel: "ವಿವಾಹದ ದಿನಾಂಕ: ಶನಿವಾರ, ಡಿಸೆಂಬರ್ 26, 2026",
     weddingDay: "ವಿವಾಹದ ದಿನ",
     nikahValima: "ನಿಕಾಹ್ ಮತ್ತು ವಲೀಮಾ",
     nikah: "ನಿಕಾಹ್ ಸಮಾರಂಭ",
@@ -150,7 +156,7 @@ function Envelope({ onOpen, isOpening, language, t, onToggleLanguage }) {
   return (
     <main className={`envelope-screen language-${language}`} lang={language}>
       <div className="envelope-glow" />
-      <div className="envelope-intro">
+      <div className={`envelope-intro ${isOpening ? "is-opening" : ""}`}>
         <button
           className="language-toggle envelope-language-toggle"
           type="button"
@@ -178,7 +184,6 @@ function Envelope({ onOpen, isOpening, language, t, onToggleLanguage }) {
             <span className="letter-bismillah arabic-calligraphy">﷽</span>
             <span className="letter-small">{t.envelopeTitle}</span>
             <span className="letter-names">{t.coupleNames}</span>
-            <span className="letter-date">26 · 12 · 2026</span>
           </div>
 
           <div className="envelope-front">
@@ -211,6 +216,7 @@ function Envelope({ onOpen, isOpening, language, t, onToggleLanguage }) {
 function App() {
   const [isOpen, setIsOpen] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
+  const [isDateRevealed, setIsDateRevealed] = useState(false);
   const [language, setLanguage] = useState("en");
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [musicAttempted, setMusicAttempted] = useState(false);
@@ -222,6 +228,28 @@ function App() {
     document.documentElement.lang = language;
     document.title = t.pageTitle;
   }, [language, t.pageTitle]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const sections = document.querySelectorAll(".reveal-on-scroll");
+    if (!("IntersectionObserver" in window)) {
+      sections.forEach((section) => section.classList.add("is-visible"));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [isOpen]);
 
   const toggleLanguage = () => {
     setLanguage((current) => (current === "en" ? "kn" : "en"));
@@ -270,9 +298,12 @@ function App() {
     startMusic();
     setIsOpening(true);
 
+    const openingDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0
+      : 1050;
     window.setTimeout(() => {
       setIsOpen(true);
-    }, 800);
+    }, openingDuration);
   };
 
   return (
@@ -296,202 +327,212 @@ function App() {
           onToggleLanguage={toggleLanguage}
         />
       ) : (
-    <div className={`invitation-page language-${language}`} lang={language}>
-      <div className="opening-transition" aria-hidden="true">
-        <div className="transition-card">
-          <span className="arabic-calligraphy">﷽</span>
-          <span className="transition-name">{t.coupleNames}</span>
-        </div>
-      </div>
+        <div className={`invitation-page language-${language}`} lang={language}>
+          <div className="page-content">
+            <div className="utility-controls">
+              <button
+                className="language-toggle"
+                type="button"
+                onClick={toggleLanguage}
+                aria-label={t.switchLanguageLabel}
+              >
+                {t.switchLanguage}
+              </button>
+              <button
+                className="music-toggle"
+                type="button"
+                onClick={toggleMusic}
+                aria-label={isMusicPlaying ? t.pauseMusic : t.playMusic}
+                aria-pressed={isMusicPlaying}
+              >
+                <span aria-hidden="true">{isMusicPlaying ? "♫" : "♪"}</span>
+                {isMusicPlaying ? t.musicOn : t.musicLabel}
+              </button>
+              <span className="music-status" aria-live="polite">
+                {musicUnavailable
+                  ? t.musicUnavailable
+                  : musicAttempted
+                    ? isMusicPlaying ? t.musicPlaying : t.musicPaused
+                    : ""}
+              </span>
+            </div>
 
-      <div className="page-content">
-          <div className="utility-controls">
+            <header className="hero-card">
+              <div className="hero-frame">
+                <div className="floral floral-top-left">❀</div>
+                <div className="floral floral-top-right">✿</div>
+                <div className="floral floral-bottom-left">✿</div>
+                <div className="floral floral-bottom-right">❀</div>
+
+                <p className="bismillah arabic-calligraphy">﷽</p>
+                <Ornament>✧ ❧ ✧</Ornament>
+
+                <p className="invitation-kicker">
+                  {t.invitationKicker[0]}
+                  <br />
+                  {t.invitationKicker[1]}
+                </p>
+
+                <h1 className="bride-name">{t.brideName}</h1>
+                <p className="family-line">{t.brideFamily}</p>
+
+                <div className="and-divider">
+                  <span />
+                  <b>{t.and}</b>
+                  <span />
+                </div>
+
+                <h2 className="groom-name">{t.groomName}</h2>
+                <p className="family-line">{t.groomFamily}</p>
+
+                <Ornament>❧ ✧ ❧</Ornament>
+
+                <p className="presence-line">
+                  {t.presence[0]}
+                  <br />
+                  {t.presence[1]}
+                </p>
+
+                <button
+                  className={`date-reveal ${isDateRevealed ? "is-revealed" : ""}`}
+                  type="button"
+                  onClick={() => setIsDateRevealed((revealed) => !revealed)}
+                  aria-label={isDateRevealed ? t.dateRevealedLabel : t.dateRevealLabel}
+                  aria-pressed={isDateRevealed}
+                >
+                  <span className="date-reveal-inner">
+                    <span className="date-reveal-face date-reveal-front">
+                      <span className="date-reveal-hint">{t.dateRevealHint}</span>
+                      <span className="date-reveal-sparkle" aria-hidden="true">✧</span>
+                    </span>
+                    <span className="date-reveal-face date-reveal-back" aria-hidden="true">
+                      <span className="date-day">{t.weekday}</span>
+                      <strong>26</strong>
+                      <span className="date-month">{t.month} 2026</span>
+                    </span>
+                  </span>
+                </button>
+
+                <p className="hijri-date">{t.hijriDate}</p>
+                <p className="bismillah arabic-calligraphy">إن شاء الله</p>
+              </div>
+            </header>
+
+            <section className="wedding-section section-wrap reveal-on-scroll">
+              <div className="section-heading">
+                <span className="section-kicker">{t.weddingDay}</span>
+                <h2>{t.nikahValima}</h2>
+                <Ornament>✧ ❀ ✧</Ornament>
+              </div>
+
+              <article className="wedding-card">
+                <div className="wedding-timings">
+                  <div className="timing-row">
+                    <span className="timing-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" focusable="false">
+                        <path d="M19.2 14.4A8.2 8.2 0 0 1 9.6 4.8a8.6 8.6 0 1 0 9.6 9.6Z" />
+                      </svg>
+                    </span>
+                    <div>
+                      <p className="timing-label">{t.nikah}</p>
+                      <p className="timing-time">{t.nikahTime}</p>
+                    </div>
+                  </div>
+                  <div className="timing-row">
+                    <span className="timing-icon">✧</span>
+                    <div>
+                      <p className="timing-label">{t.valima}</p>
+                      <p className="timing-time">{t.valimaTime}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="wedding-venue">
+                  <span className="venue-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
+                      <circle cx="12" cy="9" r="2.3" />
+                    </svg>
+                  </span>
+                  <p className="venue-name">{t.venue}</p>
+                  <p>{t.gate}</p>
+                  <p>{t.road}</p>
+                  <p>{t.city}</p>
+                  <a className="map-link" href={mapUrl} target="_blank" rel="noreferrer">
+                    <span>↗</span> {t.mapLink}
+                  </a>
+                </div>
+              </article>
+            </section>
+
+            <section className="events-section section-wrap reveal-on-scroll">
+              <div className="section-heading">
+                <span className="section-kicker">{t.preWeddingKicker}</span>
+                <h2>{t.preWeddingTitle}</h2>
+                <Ornament>✧ ❀ ✧</Ornament>
+              </div>
+
+              <div className="celebration-card">
+                <div className="celebration-ornament" aria-hidden="true">
+                  <span className="celebration-yellow">✿</span>
+                  <span className="celebration-divider">❧</span>
+                  <span className="celebration-green">❋</span>
+                </div>
+
+                <p className="celebration-description">{t.preWeddingDescription}</p>
+
+                <div className="celebration-names">
+                  <div className="celebration-name haldi-name">
+                    <span aria-hidden="true">✿</span>
+                    <p>{t.haldi}</p>
+                  </div>
+                  <span className="celebration-ampersand" aria-hidden="true">&amp;</span>
+                  <div className="celebration-name mehendi-name">
+                    <span aria-hidden="true">❋</span>
+                    <p>{t.mehendi}</p>
+                  </div>
+                </div>
+
+                <p className="celebration-location">
+                  <span aria-hidden="true">⌖</span>
+                  {t.ghataprabha}
+                </p>
+              </div>
+            </section>
+
+            <section className="family-section section-wrap reveal-on-scroll">
+              <div className="section-heading">
+                <span className="section-kicker">{t.familyKicker}</span>
+                <h2>{t.families}</h2>
+                <Ornament>✧ ❀ ✧</Ornament>
+              </div>
+
+              <div className="family-card">
+                <p className="family-intro">{t.familyIntro}</p>
+                <div className="family-names">
+                  <p>{t.ajareFamily}</p>
+                  <p>{t.ammanagiFamily}</p>
+                </div>
+                <Ornament>❧ ✧ ❧</Ornament>
+                <p className="dua">{t.dua}</p>
+              </div>
+            </section>
+
+            <footer className="page-footer">
+              <p className="arabic-calligraphy">بَارَكَ اللَّهُ لَكُمَا</p>
+              <span>{t.footer}</span>
+              <span className="footer-heart">✧</span>
+            </footer>
+
             <button
-              className="language-toggle"
-              type="button"
-              onClick={toggleLanguage}
-              aria-label={t.switchLanguageLabel}
+              className="back-to-top"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              aria-label={t.backToTop}
             >
-              {t.switchLanguage}
+              ↑
             </button>
-            <button
-              className="music-toggle"
-              type="button"
-              onClick={toggleMusic}
-              aria-label={isMusicPlaying ? t.pauseMusic : t.playMusic}
-              aria-pressed={isMusicPlaying}
-            >
-              <span aria-hidden="true">{isMusicPlaying ? "♫" : "♪"}</span>
-              {isMusicPlaying ? t.musicOn : t.musicLabel}
-            </button>
-            <span className="music-status" aria-live="polite">
-              {musicUnavailable
-                ? t.musicUnavailable
-                : musicAttempted
-                  ? isMusicPlaying ? t.musicPlaying : t.musicPaused
-                  : ""}
-            </span>
           </div>
-
-          <header className="hero-card">
-            <div className="hero-frame">
-              <div className="floral floral-top-left">❀</div>
-              <div className="floral floral-top-right">✿</div>
-              <div className="floral floral-bottom-left">✿</div>
-              <div className="floral floral-bottom-right">❀</div>
-
-              <p className="bismillah arabic-calligraphy">﷽</p>
-              <Ornament>✧ ❧ ✧</Ornament>
-
-              <p className="invitation-kicker">
-                {t.invitationKicker[0]}
-                <br />
-                {t.invitationKicker[1]}
-              </p>
-
-              <h1 className="bride-name">{t.brideName}</h1>
-              <p className="family-line">{t.brideFamily}</p>
-
-              <div className="and-divider">
-                <span />
-                <b>{t.and}</b>
-                <span />
-              </div>
-
-              <h2 className="groom-name">{t.groomName}</h2>
-              <p className="family-line">{t.groomFamily}</p>
-
-              <Ornament>❧ ✧ ❧</Ornament>
-
-              <p className="presence-line">
-                {t.presence[0]}
-                <br />
-                {t.presence[1]}
-              </p>
-
-              <div className="date-ribbon">
-                <span className="date-day">{t.weekday}</span>
-                <strong>26</strong>
-                <span className="date-month">{t.month} 2026</span>
-              </div>
-
-              <p className="hijri-date">{t.hijriDate}</p>
-              <p className="insha">{t.inshaAllah}</p>
-            </div>
-          </header>
-
-          <section className="wedding-section section-wrap">
-            <div className="section-heading">
-              <span className="section-kicker">{t.weddingDay}</span>
-              <h2>{t.nikahValima}</h2>
-              <Ornament>✧ ❀ ✧</Ornament>
-            </div>
-
-            <article className="wedding-card">
-              <div className="wedding-date">
-                <span>{t.month}</span>
-                <strong>26</strong>
-                <span>2026 · {t.weekday}</span>
-              </div>
-
-              <div className="wedding-timings">
-                <div className="timing-row">
-                  <span className="timing-icon">☾</span>
-                  <div>
-                    <p className="timing-label">{t.nikah}</p>
-                    <p className="timing-time">{t.nikahTime}</p>
-                  </div>
-                </div>
-                <div className="timing-row">
-                  <span className="timing-icon">✧</span>
-                  <div>
-                    <p className="timing-label">{t.valima}</p>
-                    <p className="timing-time">{t.valimaTime}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="wedding-venue">
-                <span className="venue-icon">⌖</span>
-                <p className="venue-name">{t.venue}</p>
-                <p>{t.gate}</p>
-                <p>{t.road}</p>
-                <p>{t.city}</p>
-                <a className="map-link" href={mapUrl} target="_blank" rel="noreferrer">
-                  <span>↗</span> {t.mapLink}
-                </a>
-              </div>
-            </article>
-          </section>
-
-          <section className="events-section section-wrap">
-            <div className="section-heading">
-              <span className="section-kicker">{t.preWeddingKicker}</span>
-              <h2>{t.preWeddingTitle}</h2>
-              <Ornament>✧ ❀ ✧</Ornament>
-            </div>
-
-            <div className="celebration-card">
-              <div className="celebration-ornament" aria-hidden="true">
-                <span className="celebration-yellow">✿</span>
-                <span className="celebration-divider">❧</span>
-                <span className="celebration-green">❋</span>
-              </div>
-
-              <p className="celebration-description">{t.preWeddingDescription}</p>
-
-              <div className="celebration-names">
-                <div className="celebration-name haldi-name">
-                  <span aria-hidden="true">✿</span>
-                  <p>{t.haldi}</p>
-                </div>
-                <span className="celebration-ampersand" aria-hidden="true">&amp;</span>
-                <div className="celebration-name mehendi-name">
-                  <span aria-hidden="true">❋</span>
-                  <p>{t.mehendi}</p>
-                </div>
-              </div>
-
-              <p className="celebration-location">
-                <span aria-hidden="true">⌖</span>
-                {t.ghataprabha}
-              </p>
-            </div>
-          </section>
-
-          <section className="family-section section-wrap">
-            <div className="section-heading">
-              <span className="section-kicker">{t.familyKicker}</span>
-              <h2>{t.families}</h2>
-              <Ornament>✧ ❀ ✧</Ornament>
-            </div>
-
-            <div className="family-card">
-              <p className="family-intro">{t.familyIntro}</p>
-              <div className="family-names">
-                <p>{t.ajareFamily}</p>
-                <p>{t.ammanagiFamily}</p>
-              </div>
-              <Ornament>❧ ✧ ❧</Ornament>
-              <p className="dua">{t.dua}</p>
-            </div>
-          </section>
-
-          <footer className="page-footer">
-            <p className="arabic-calligraphy">بَارَكَ اللَّهُ لَكُمَا</p>
-            <span>{t.footer}</span>
-            <span className="footer-heart">✧</span>
-          </footer>
-
-          <button
-            className="back-to-top"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label={t.backToTop}
-          >
-            ↑
-          </button>
-      </div>
-    </div>
+        </div>
       )}
     </>
   );

@@ -17,6 +17,18 @@
   --rose: #8d2938;
 }
 
+.envelope-intro.is-opening .eyebrow,
+.envelope-intro.is-opening .open-hint,
+.envelope-intro.is-opening .open-button,
+.envelope-intro.is-opening .tiny-note {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.envelope-intro.is-opening .envelope {
+  transform: translateY(10px) scale(.97);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -162,13 +174,6 @@ button {
   color: var(--maroon);
 }
 
-.letter-date {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #94703d;
-}
-
 .open-hint {
   font-size: 11px;
   margin: 30px 0 12px;
@@ -222,54 +227,6 @@ button {
   transform: scaleX(-1) rotate(-30deg);
 }
 
-/* OPENING TRANSITION */
-
-.opening-transition {
-  position: fixed;
-  z-index: 20;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: #f2e1c1;
-  animation: fadeAway .9s ease 0s forwards;
-  pointer-events: none;
-}
-
-.transition-card {
-  width: min(80vw, 330px);
-  aspect-ratio: 3 / 4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 15px;
-  background: #fff5e2;
-  border: 5px double #b78a43;
-  color: #6b292a;
-  box-shadow: 0 20px 50px rgba(75, 40, 22, .2);
-  animation: cardReveal .9s cubic-bezier(.2,.8,.2,1) both;
-}
-
-.transition-card span:first-child {
-  font-size: 36px;
-  color: #a87a31;
-}
-
-.transition-card span:last-child {
-  font-family: 'Great Vibes', cursive;
-  font-size: 35px;
-}
-
-@keyframes fadeAway {
-  0%, 70% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
-}
-
-@keyframes cardReveal {
-  from { transform: scale(.7) rotateY(-25deg); opacity: 0; }
-  to { transform: scale(1) rotateY(0); opacity: 1; }
-}
-
 @keyframes riseIn {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
@@ -300,9 +257,9 @@ button {
 
 .hero-card {
   position: relative;
-  padding: 9px;
-  background: linear-gradient(135deg, #b88942, #e1c27e, #9d6d2e);
-  box-shadow: 0 15px 40px rgba(84, 49, 25, .16);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .hero-frame {
@@ -314,16 +271,12 @@ button {
     radial-gradient(circle at 0 0, rgba(255,255,255,.75), transparent 35%),
     radial-gradient(circle at 100% 100%, rgba(212,177,111,.16), transparent 35%),
     linear-gradient(145deg, #fff8e9, #f2e2c4);
-  border: 1px solid rgba(116, 76, 32, .7);
-  box-shadow: inset 0 0 0 5px rgba(177, 132, 60, .13);
+  border: 0;
+  box-shadow: none;
 }
 
 .hero-frame::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1px solid rgba(173, 128, 59, .45);
-  pointer-events: none;
+  content: none;
 }
 
 .floral {
@@ -455,29 +408,93 @@ button {
   margin: 7px auto 12px;
 }
 
-.date-ribbon {
+.date-reveal {
   position: relative;
-  width: min(100%, 260px);
-  margin: 14px auto 0;
-  padding: 9px 12px;
-  border-top: 1px solid #b68b49;
-  border-bottom: 1px solid #b68b49;
+  display: block;
+  width: min(100%, 350px);
+  min-height: 146px;
+  margin: 15px auto 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  perspective: 900px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.date-reveal:focus-visible {
+  outline: 2px solid #b68b49;
+  outline-offset: 5px;
+  border-radius: 8px;
+}
+
+.date-reveal-inner {
+  display: block;
+  position: relative;
+  min-height: 146px;
+  transform-style: preserve-3d;
+  transition: transform .75s cubic-bezier(.2, .7, .2, 1);
+}
+
+.date-reveal.is-revealed .date-reveal-inner {
+  transform: rotateY(180deg);
+}
+
+.date-reveal-face {
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  color: #672b29;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border-top: 1px solid rgba(182, 139, 73, .75);
+  border-bottom: 1px solid rgba(182, 139, 73, .75);
+  background:
+    radial-gradient(ellipse at center, rgba(255, 255, 255, .52), transparent 76%);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.date-reveal-front {
+  color: #8b6536;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 15px;
+  letter-spacing: .5px;
+}
+
+.date-reveal-back {
+  transform: rotateY(180deg);
+}
+
+.date-reveal-hint {
+  max-width: 240px;
+  line-height: 1.5;
+}
+
+.date-reveal-sparkle {
+  color: #bd8f42;
+  font-size: 21px;
+  animation: sparklePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes sparklePulse {
+  0%, 100% { opacity: .58; transform: scale(.9); }
+  50% { opacity: 1; transform: scale(1.12); }
 }
 
 .date-day,
 .date-month {
   font-family: 'Playfair Display', serif;
   letter-spacing: 2px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
-.date-ribbon strong {
+.date-reveal-back strong {
   font-family: 'Playfair Display', serif;
-  font-size: 48px;
+  font-size: 58px;
   font-weight: 500;
   line-height: 1;
   color: #7a302b;
@@ -490,7 +507,6 @@ button {
 }
 
 .insha {
-  font-family: 'Great Vibes', cursive;
   font-size: 24px;
   color: #8a5b30;
   margin: 0;
@@ -500,7 +516,17 @@ button {
 
 .section-wrap {
   margin: 19px 0 0;
-  animation: sectionArrive .7s ease both;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @keyframes pageArrive {
@@ -546,6 +572,10 @@ button {
   color: #c38b28;
   margin: 0 auto;
   font-size: 14px;
+}
+
+.events-section {
+  animation: none;
 }
 
 .celebration-card {
@@ -749,24 +779,6 @@ button {
   background: radial-gradient(ellipse at 50% 5%, rgba(235, 192, 106, .2), transparent 70%);
 }
 
-.wedding-date {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: var(--saffron);
-  font-family: 'Playfair Display', serif;
-  letter-spacing: 3px;
-  font-size: 11px;
-}
-
-.wedding-date strong {
-  font-size: clamp(58px, 12vw, 76px);
-  line-height: 1;
-  font-weight: 500;
-  color: var(--rose);
-  text-shadow: 0 4px 18px rgba(141, 41, 56, .12);
-}
-
 .wedding-timings {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -784,8 +796,15 @@ button {
 
 .timing-icon {
   color: var(--saffron);
-  font-size: 27px;
   transition: transform .35s ease;
+}
+
+.timing-icon svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+  fill: #b48b49;
+  filter: drop-shadow(0 2px 3px rgba(132, 91, 38, .14));
 }
 
 .timing-row:hover .timing-icon {
@@ -806,15 +825,33 @@ button {
 }
 
 .wedding-venue {
+  max-width: 500px;
+  margin: 22px auto 0;
+  padding: 16px 12px 4px;
   font-size: 14px;
   line-height: 1.55;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(216, 184, 120, .18), transparent 72%);
+  border-top: 1px solid rgba(173, 128, 59, .38);
 }
 
 .venue-icon {
   display: inline-block;
-  font-size: 30px;
+  width: 34px;
+  height: 34px;
   color: #347149;
   transition: transform .25s ease;
+}
+
+.venue-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: rgba(52, 113, 73, .08);
+  stroke: #9c7437;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .wedding-venue:hover .venue-icon {
@@ -823,7 +860,7 @@ button {
 
 .venue-name {
   font-family: 'Playfair Display', serif;
-  font-size: 20px;
+  font-size: clamp(22px, 5vw, 27px);
   font-weight: 600;
   color: #347149;
   margin: 2px 0 4px;
@@ -841,7 +878,7 @@ button {
   padding: 9px 15px;
   color: #fff5e1;
   background: linear-gradient(120deg, #8d2938, #64212d);
-  border: 0;
+  border: 1px solid rgba(222, 187, 119, .72);
   border-radius: 30px;
   text-decoration: none;
   text-transform: uppercase;
@@ -852,10 +889,20 @@ button {
   transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
 }
 
+.map-link:focus-visible {
+  outline: 2px solid #c38b28;
+  outline-offset: 3px;
+}
+
 .map-link:hover {
   background: linear-gradient(120deg, #a73748, #76323a);
   transform: translateY(-2px);
   box-shadow: 0 8px 18px rgba(100, 33, 45, .28);
+}
+
+.map-link:active,
+.open-button:active {
+  transform: translateY(0) scale(.98);
 }
 
 /* FAMILY CARD */
@@ -946,7 +993,7 @@ button {
   }
 
   .hero-card {
-    padding: 5px;
+    padding: 0;
   }
 
   .hero-frame {
@@ -1188,7 +1235,10 @@ button {
 }
 
 .envelope.is-opening .envelope-letter {
-  transform: translateY(-45px);
+  z-index: 5;
+  transform: translateY(-76px) scale(1.03);
+  box-shadow: 0 18px 26px rgba(75, 40, 22, .2);
+  transition-timing-function: cubic-bezier(.16, .8, .2, 1);
 }
 
 @keyframes sealLift {
