@@ -37,8 +37,8 @@ const translations = {
     month: "DECEMBER",
     hijriDate: "17 Rajab 1448 Hijri",
     inshaAllah: "إن شاء الله",
-    dateRevealHint: "Tap to Reveal Wedding Date",
-    dateRevealLabel: "Reveal the wedding date",
+    dateRevealHint: "Tap Here to Reveal Wedding Date",
+    dateRevealLabel: "Tap Here to Reveal Wedding Date",
     dateRevealedLabel: "Wedding date revealed: Saturday, December 26, 2026",
     weddingDay: "The wedding day",
     nikahValima: "Nikah & Valima",
@@ -100,8 +100,8 @@ const translations = {
     month: "ಡಿಸೆಂಬರ್",
     hijriDate: "17 ರಜಬ್ 1448 ಹಿಜರಿ",
     inshaAllah: "إن شاء الله",
-    dateRevealHint: "ಮದುವೆಯ ದಿನಾಂಕವನ್ನು ತಿಳಿಯಲು ಸ್ಪರ್ಶಿಸಿ",
-    dateRevealLabel: "ವಿವಾಹದ ದಿನಾಂಕವನ್ನು ನೋಡಿ",
+    dateRevealHint: "ವಿವಾಹದ ದಿನಾಂಕವನ್ನು ತಿಳಿಯಲು ಇಲ್ಲಿ ಸ್ಪರ್ಶಿಸಿ",
+    dateRevealLabel: "ವಿವಾಹದ ದಿನಾಂಕವನ್ನು ತಿಳಿಯಲು ಇಲ್ಲಿ ಸ್ಪರ್ಶಿಸಿ",
     dateRevealedLabel: "ವಿವಾಹದ ದಿನಾಂಕ: ಶನಿವಾರ, ಡಿಸೆಂಬರ್ 26, 2026",
     weddingDay: "ವಿವಾಹದ ದಿನ",
     nikahValima: "ನಿಕಾಹ್ ಮತ್ತು ವಲೀಮಾ",
@@ -371,8 +371,12 @@ function App() {
                 >
                   <span className="date-reveal-inner">
                     <span className="date-reveal-face date-reveal-front">
-                      <span className="date-reveal-hint">{t.dateRevealHint}</span>
-                      <span className="date-reveal-sparkle" aria-hidden="true">✧</span>
+                      <span className="date-reveal-hint">
+                        <span className="date-reveal-copy">{t.dateRevealHint}</span>
+                        <span className="date-reveal-hand-circle" aria-hidden="true">
+                          <span className="date-reveal-hand">👆</span>
+                        </span>
+                      </span>
                     </span>
                     <span className="date-reveal-face date-reveal-back" aria-hidden="true">
                       <span className="date-day">{t.weekday}</span>
