@@ -460,7 +460,7 @@ button {
 
 .date-reveal-front {
   color: #8b6536;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: inherit;
   font-size: 15px;
   letter-spacing: .5px;
 }
@@ -470,8 +470,9 @@ button {
 }
 
 .date-reveal-hint {
-  max-width: 240px;
-  line-height: 1.5;
+  max-width: 100%;
+  line-height: 1.4;
+  text-align: center;
 }
 
 .date-reveal-sparkle {
