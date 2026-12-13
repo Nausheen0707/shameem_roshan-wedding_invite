@@ -373,9 +373,8 @@ function App() {
                     <span className="date-reveal-face date-reveal-front">
                       <span className="date-reveal-hint">
                         <span className="date-reveal-copy">{t.dateRevealHint}</span>
-                        <span className="date-reveal-hand-circle" aria-hidden="true">
-                          <span className="date-reveal-hand">👆</span>
-                        </span>
+                        <span> </span>
+                        <span className="date-reveal-hand" aria-hidden="true">👆</span>
                       </span>
                     </span>
                     <span className="date-reveal-face date-reveal-back" aria-hidden="true">

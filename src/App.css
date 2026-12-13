@@ -497,30 +497,11 @@ button {
   text-align: center;
 }
 
-.date-reveal-hand-circle {
-  display: flex;
-  flex: 0 0 46px;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid rgba(173, 128, 59, .52);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(217, 182, 111, .34), rgba(255, 248, 233, .76) 72%);
-  box-shadow: 0 0 0 3px rgba(173, 128, 59, .07), 0 0 12px rgba(173, 128, 59, .2);
-  animation: handGlow 2.4s ease-in-out infinite;
-}
-
 .date-reveal-hand {
   font-size: 27px;
   line-height: 1;
   transform-origin: center bottom;
   animation: handBounce 1.6s ease-in-out infinite;
-}
-
-@keyframes handGlow {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(173, 128, 59, .07), 0 0 12px rgba(173, 128, 59, .2); }
-  50% { box-shadow: 0 0 0 4px rgba(173, 128, 59, .12), 0 0 18px rgba(173, 128, 59, .32); }
 }
 
 @keyframes handBounce {
