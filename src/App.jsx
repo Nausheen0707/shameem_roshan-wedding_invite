@@ -116,7 +116,7 @@ const translations = {
     mapLink: "ನಕ್ಷೆ ತೆರೆಯಲು ಇಲ್ಲಿ ಒತ್ತಿರಿ",
     preWeddingTitle: "ವಿವಾಹ ಪೂರ್ವ ಸಂಭ್ರಮ",
     preWeddingDescriptionLead:
-      "ನಮ್ಮ ಆತ್ಮೀಯರೊಂದಿಗೆ ಮದುವೆಯ ಸುಂದರ ಸಂಪ್ರದಾಯಗಳನ್ನು ಸಂಭ್ರಮದಿಂದ ಆಚರಿಸಲು ಘಟಪ್ರಭಾ",
+      "ನಮ್ಮ ಆತ್ಮೀಯರೊಂದಿಗೆ ಮದುವೆಯ ಸುಂದರ ಸಂಪ್ರದಾಯಗಳನ್ನು ಸಂಭ್ರಮದಿಂದ ಆಚರಿಸಲು",
     preWeddingLocation: "ಘಟಪ್ರಭಾ",
     preWeddingDescriptionTail: "ದ ನಮ್ಮ ಸ್ವಗೃಹದಲ್ಲಿ ಸೇರುತ್ತೇವೆ.",
     haldi: "ಅರಿಷಿಣ",
