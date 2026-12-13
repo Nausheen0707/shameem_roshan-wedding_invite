@@ -40,6 +40,10 @@ const translations = {
     dateRevealHint: "Tap Here to Reveal Wedding Date",
     dateRevealLabel: "Tap Here to Reveal Wedding Date",
     dateRevealedLabel: "Wedding date revealed: Saturday, December 26, 2026",
+    venueRevealHint: "Tap Here to Reveal Place",
+    venueRevealLabel: "Tap Here to Reveal Place",
+    venueRevealedLabel:
+      "Venue revealed: Crown Pavilions – II, Gate No. 5, Palace Grounds, Bellary Road, Jayamahal, Bengaluru – 560006",
     weddingDay: "The wedding day",
     nikahValima: "Nikah & Valima",
     nikah: "Nikah Ceremony",
@@ -103,6 +107,10 @@ const translations = {
     dateRevealHint: "ವಿವಾಹದ ದಿನಾಂಕವನ್ನು ತಿಳಿಯಲು ಇಲ್ಲಿ ಸ್ಪರ್ಶಿಸಿ",
     dateRevealLabel: "ವಿವಾಹದ ದಿನಾಂಕವನ್ನು ತಿಳಿಯಲು ಇಲ್ಲಿ ಸ್ಪರ್ಶಿಸಿ",
     dateRevealedLabel: "ವಿವಾಹದ ದಿನಾಂಕ: ಶನಿವಾರ, ಡಿಸೆಂಬರ್ 26, 2026",
+    venueRevealHint: "ಸ್ಥಳವನ್ನು ತಿಳಿಯಲು ಇಲ್ಲಿ ಸ್ಪರ್ಶಿಸಿ",
+    venueRevealLabel: "ಸ್ಥಳವನ್ನು ತಿಳಿಯಲು ಇಲ್ಲಿ ಸ್ಪರ್ಶಿಸಿ",
+    venueRevealedLabel:
+      "ಸ್ಥಳದ ವಿವರಗಳು: ಕ್ರೌನ್ ಪೆವಿಲಿಯನ್ಸ್ – II, ಗೇಟ್ ಸಂಖ್ಯೆ 5, ಪ್ಯಾಲೇಸ್ ಗ್ರೌಂಡ್ಸ್, ಬಳ್ಳಾರಿ ರಸ್ತೆ, ಜಯಮಹಲ್, ಬೆಂಗಳೂರು – 560006",
     weddingDay: "ವಿವಾಹದ ದಿನ",
     nikahValima: "ನಿಕಾಹ್ ಮತ್ತು ವಲೀಮಾ",
     nikah: "ನಿಕಾಹ್ ಸಮಾರಂಭ",
@@ -203,6 +211,7 @@ function App() {
   const [isOpen, setIsOpen] = useState(false);
   const [isOpening, setIsOpening] = useState(false);
   const [isDateRevealed, setIsDateRevealed] = useState(false);
+  const [isVenueRevealed, setIsVenueRevealed] = useState(false);
   const [language, setLanguage] = useState("en");
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const audioRef = useRef(null);
@@ -420,19 +429,46 @@ function App() {
                 </div>
 
                 <div className="wedding-venue">
-                  <span className="venue-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" focusable="false">
-                      <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
-                      <circle cx="12" cy="9" r="2.3" />
-                    </svg>
-                  </span>
-                  <p className="venue-name">{t.venue}</p>
-                  <p>{t.gate}</p>
-                  <p>{t.road}</p>
-                  <p>{t.city}</p>
-                  <a className="map-link" href={mapUrl} target="_blank" rel="noreferrer">
-                    <span>↗</span> {t.mapLink}
-                  </a>
+                  <button
+                    className={`date-reveal venue-reveal ${isVenueRevealed ? "is-revealed" : ""}`}
+                    type="button"
+                    onClick={() => setIsVenueRevealed((revealed) => !revealed)}
+                    aria-label={isVenueRevealed ? t.venueRevealedLabel : t.venueRevealLabel}
+                    aria-pressed={isVenueRevealed}
+                  >
+                    <span className="date-reveal-inner">
+                      <span
+                        className="date-reveal-face date-reveal-front"
+                        aria-hidden={isVenueRevealed}
+                      >
+                        <span className="date-reveal-hint">                          
+                          <span className="date-reveal-copy">{t.venueRevealHint}</span>
+                          <span> </span>
+                          <span className="date-reveal-hand" aria-hidden="true">👆</span>
+                        </span>
+                      </span>
+                      <span
+                        className="date-reveal-face date-reveal-back venue-reveal-back"
+                        aria-hidden={!isVenueRevealed}
+                      >
+                        <span className="venue-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
+                            <circle cx="12" cy="9" r="2.3" />
+                          </svg>
+                        </span>
+                        <span className="venue-name">{t.venue}</span>
+                        <span className="venue-details-line">{t.gate}</span>
+                        <span className="venue-details-line">{t.road}</span>
+                        <span className="venue-details-line">{t.city}</span>
+                      </span>
+                    </span>
+                  </button>
+                  {isVenueRevealed && (
+                    <a className="map-link" href={mapUrl} target="_blank" rel="noreferrer">
+                      <span>↗</span> {t.mapLink}
+                    </a>
+                  )}
                 </div>
               </article>
             </section>

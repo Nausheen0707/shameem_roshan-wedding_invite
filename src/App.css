@@ -474,6 +474,37 @@ button {
   transform: rotateY(180deg);
 }
 
+.venue-reveal,
+.venue-reveal .date-reveal-inner {
+  min-height: 214px;
+}
+
+.venue-reveal .date-reveal-face {
+  padding: 14px;
+}
+
+.venue-reveal-back {
+  color: #704714;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.venue-reveal-back .venue-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+}
+
+.venue-reveal-back .venue-name {
+  display: block;
+  margin: 2px 0 4px;
+}
+
+.venue-details-line {
+  display: block;
+}
+
 .date-reveal-hint {
   width: 100%;
   max-width: 100%;
