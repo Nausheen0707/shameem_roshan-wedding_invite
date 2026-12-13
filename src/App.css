@@ -39,11 +39,10 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
   background:
-    radial-gradient(ellipse at 10% 10%, rgba(206, 165, 91, .13), transparent 35%),
-    radial-gradient(ellipse at 90% 90%, rgba(115, 42, 42, .08), transparent 35%),
-    #f7edda;
+    radial-gradient(ellipse at 12% 8%, rgba(222, 188, 125, .16), transparent 38%),
+    radial-gradient(ellipse at 88% 92%, rgba(142, 92, 48, .08), transparent 38%),
+    #f8f1e4;
 }
 
 button,
@@ -86,7 +85,9 @@ button {
   padding: 30px 18px;
   background:
     radial-gradient(circle at 50% 40%, rgba(255,255,255,.92), transparent 42%),
-    linear-gradient(135deg, #f4e4c6, #fff8e9 48%, #ead5ad);
+    linear-gradient(45deg, transparent 48%, rgba(173, 128, 59, .035) 49.5%, rgba(173, 128, 59, .035) 50.5%, transparent 52%) 0 0 / 42px 42px,
+    linear-gradient(-45deg, transparent 48%, rgba(173, 128, 59, .035) 49.5%, rgba(173, 128, 59, .035) 50.5%, transparent 52%) 0 0 / 42px 42px,
+    linear-gradient(135deg, #f6ebd6, #fffaf0 48%, #ead9b9);
 }
 
 .envelope-screen::before,
@@ -243,10 +244,12 @@ button {
   min-height: 100vh;
   padding: 18px 14px 34px;
   background:
-    radial-gradient(ellipse at 12% 18%, rgba(234, 178, 62, .16), transparent 32%),
-    radial-gradient(ellipse at 88% 62%, rgba(135, 44, 58, .1), transparent 34%),
-    radial-gradient(ellipse at 45% 100%, rgba(59, 104, 66, .08), transparent 36%),
-    #f6ecd9;
+    radial-gradient(ellipse at 12% 8%, rgba(255, 255, 255, .76), transparent 34%),
+    radial-gradient(ellipse at 88% 42%, rgba(214, 174, 103, .14), transparent 36%),
+    radial-gradient(ellipse at 8% 88%, rgba(145, 95, 51, .07), transparent 34%),
+    linear-gradient(45deg, transparent 48%, rgba(173, 128, 59, .025) 49.5%, rgba(173, 128, 59, .025) 50.5%, transparent 52%) 0 0 / 38px 38px,
+    linear-gradient(-45deg, transparent 48%, rgba(173, 128, 59, .025) 49.5%, rgba(173, 128, 59, .025) 50.5%, transparent 52%) 0 0 / 38px 38px,
+    linear-gradient(145deg, #faf5ea, #f0e2c8 52%, #faf6ed);
 }
 
 .page-content {
@@ -268,11 +271,12 @@ button {
   text-align: center;
   padding: 25px clamp(14px, 5vw, 46px) 27px;
   background:
-    radial-gradient(circle at 0 0, rgba(255,255,255,.75), transparent 35%),
-    radial-gradient(circle at 100% 100%, rgba(212,177,111,.16), transparent 35%),
-    linear-gradient(145deg, #fff8e9, #f2e2c4);
-  border: 0;
-  box-shadow: none;
+    radial-gradient(circle at 0 0, rgba(255,255,255,.82), transparent 35%),
+    radial-gradient(circle at 100% 100%, rgba(212,177,111,.18), transparent 35%),
+    linear-gradient(145deg, #fffaf0, #f3e5ca);
+  border: 1px solid rgba(173, 128, 59, .28);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 5px rgba(173, 128, 59, .045);
 }
 
 .hero-frame::before {
@@ -569,6 +573,14 @@ button {
   margin: 3px 0 0;
 }
 
+.language-kn .events-section .section-heading h2 {
+  font-family: inherit;
+}
+
+.language-kn .family-section .section-kicker {
+  font-family: inherit;
+}
+
 .section-heading .ornament {
   color: #c38b28;
   margin: 0 auto;
@@ -668,13 +680,6 @@ button {
   line-height: 1;
 }
 
-.music-status {
-  flex-basis: 100%;
-  color: #76512b;
-  font-size: 11px;
-  text-align: right;
-}
-
 .celebration-ornament {
   display: flex;
   align-items: center;
@@ -707,6 +712,15 @@ button {
   line-height: 1.65;
 }
 
+.location-highlight {
+  color: #936a2e;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(173, 128, 59, .45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 .celebration-names {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -734,6 +748,25 @@ button {
   font-weight: 600;
 }
 
+.celebration-haldi-date {
+  margin: 1px 0 0;
+  color: #a46f16;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(10px, 2.8vw, 12px);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.language-kn .celebration-name p {
+  font-family: inherit;
+}
+
+.language-kn .celebration-haldi-date {
+  font-family: inherit;
+}
+
 .haldi-name {
   color: #a46f16;
 }
@@ -748,22 +781,24 @@ button {
   font-size: 25px;
 }
 
-.celebration-location {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin: 13px 0 0;
-  color: #76512b;
+.celebration-ceremony {
+  display: inline-block;
+  margin: 4px auto 0;
+  color: #a46f16;
+  background: linear-gradient(90deg, #a46f16 50%, #347149 50%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-family: 'Playfair Display', serif;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 1.4;
 }
 
-.celebration-location span {
-  color: var(--rose);
-  font-size: 18px;
+.language-kn .celebration-ceremony {
+  font-family: inherit;
+  letter-spacing: 1px;
 }
 
 @keyframes gentleFloat {
@@ -804,7 +839,11 @@ button {
   display: block;
   width: 25px;
   height: 25px;
-  fill: #b48b49;
+  fill: none;
+  stroke: #b48b49;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   filter: drop-shadow(0 2px 3px rgba(132, 91, 38, .14));
 }
 
@@ -913,16 +952,7 @@ button {
   text-align: center;
 }
 
-.family-intro {
-  font-family: 'Lato', sans-serif;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #9a743e;
-  margin: 0 0 10px;
-}
-
-.family-names p {
+.family-names {
   color: #672a2a;
   font-size: 16px;
   margin: 4px 0;
@@ -939,6 +969,23 @@ button {
   font-style: italic;
   font-size: 13px;
   line-height: 1.5;
+}
+
+.blessing-ameen {
+  margin: 0;
+  color: #795b35;
+  font-family: inherit;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.blessing-closing {
+  margin: 8px 0 0;
+  color: #946f37;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 .page-footer {
@@ -1049,7 +1096,7 @@ button {
 
 @media (max-width: 360px) {
   .celebration-names {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 4px;
   }
 

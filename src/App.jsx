@@ -23,15 +23,15 @@ const translations = {
     openInvitation: "Open Invitation",
     envelopeTapHint: "Tap the seal or button to reveal your invitation",
     invitationKicker: [
-      "Together with their families",
+      "Together with our family",
       "we joyfully invite you to celebrate the wedding of",
     ],
-    brideFamily: "Daughter of Shahanaj & Nasaruddin Ajare",
+    brideFamily: "D/o Shahanaj & Nasaruddin Ajare",
     and: "AND",
-    groomFamily: "Son of Zakiya & Syed Hafiz",
+    groomFamily: "S/o Zakiya & Syed Hafiz",
     presence: [
       "We would be honoured by your presence",
-      "as we celebrate the beginning of a lifetime of love and togetherness.",
+      "as we celebrate the beginning of our Lifetime Love and togetherness.",
     ],
     weekday: "SATURDAY",
     month: "DECEMBER",
@@ -51,30 +51,23 @@ const translations = {
     road: "Bellary Road, Jayamahal",
     city: "Bengaluru – 560006",
     mapLink: "View Location",
-    preWeddingKicker: "Before the wedding day",
     preWeddingTitle: "Pre-Wedding Celebrations",
-    preWeddingDescription:
-      "With our loved ones by our side, we gather in Ghataprabha to celebrate the beautiful traditions of the wedding.",
-    haldi: "Haldi Ceremony",
-    mehendi: "Mehendi Celebration",
-    ghataprabha: "Ghataprabha",
-    familyKicker: "With love and duas",
-    families: "From Our Families",
-    familyIntro: "With warm regards from",
-    ajareFamily: "Ajare Family",
-    ammanagiFamily: "Ammanagi Family",
-    dua:
-      "May Allah bless this union with endless love, mercy, happiness and barakah. Ameen.",
-    footer: "With duas & love",
+    preWeddingDescriptionLead:
+      "With our loved ones by our side, We gather at our home in ",
+    preWeddingLocation: "Ghataprabha",
+    preWeddingDescriptionTail: " to celebrate the beautiful traditions of,",
+    haldi: "Haldi",
+    haldiDate: "22/12/2026",
+    mehendi: "Mehndi",
+    ceremony: "CEREMONY",
+    familyKicker: "With Dua & Love",
+    familyNames: "Ajare & Ammanagi Family",
+    dua: "May Allah bless this union with endless love and happiness",
+    ameen: "Ameen",
     backToTop: "Back to top",
     playMusic: "Play background music",
     pauseMusic: "Pause background music",
-    musicUnavailable:
-      "Add your licensed instrumental MP3 at public/audio/wedding-music.mp3 to enable music.",
-    musicPlaying: "Background music playing",
-    musicPaused: "Background music paused",
     musicLabel: "Music",
-    musicOn: "On",
   },
   kn: {
     brideName: "ಶಮೀಮ್ ಆಜರೆ",
@@ -93,19 +86,19 @@ const translations = {
     openInvitation: "ಆಮಂತ್ರಣ ತೆರೆಯಿರಿ",
     envelopeTapHint: "ಆಮಂತ್ರಣವನ್ನು ತೆರೆಯಲು ಸೀಲ್ ಅಥವಾ ಬಟನ್ ಒತ್ತಿರಿ",
     invitationKicker: [
-      "ಕುಟುಂಬದವರೊಂದಿಗೆ ಸೇರಿ",
-      "ನಮ್ಮ ವಿವಾಹ ಸಮಾರಂಭಕ್ಕೆ ನಿಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಆಹ್ವಾನಿಸುತ್ತೇವೆ",
+      "ಸಹ-ಪರಿವಾರದೊಂದಿಗೆ ನಮ್ಮ ವಿವಾಹ ಸಮಾರಂಭಕ್ಕೆ",
+      "ತಮ್ಮನ್ನು ಆತ್ಮೀಯವಾಗಿ ಸ್ವಾಗತಿಸುತ್ತೇವೆ",
     ],
-    brideFamily: "ಶಹನಾಜ್ ಮತ್ತು ನಸರುದ್ದೀನ್ ಆಜಾರೆ ಅವರ ಸುಪುತ್ರಿ",
+    brideFamily: "ಶಹನಾಜ್ ಮತ್ತು ನಸರುದ್ದೀನ್ ಆಜರೆ ಅವರ ಸುಪುತ್ರಿ",
     and: "ಮತ್ತು",
-    groomFamily: "ಜಕಿಯಾ ಮತ್ತು ಸಯ್ಯದ್ ಹಫೀಜ್ ಅವರ ಸುಪುತ್ರ",
+    groomFamily: "ಝಾಕಿಯಾ ಮತ್ತು ಸಯ್ಯದ್ ಹಫೀಜ್ ಅವರ ಸುಪುತ್ರ",
     presence: [
-      "ನಮ್ಮ ವಿವಾಹದ ಶುಭ ಸಂದರ್ಭದಲ್ಲಿ",
-      "ನಿಮ್ಮ ಉಪಸ್ಥಿತಿಯಿಂದ ನಮ್ಮ ಸಂತೋಷವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ",
+      "ನಮ್ಮ ವಿವಾಹದ ಶುಭ ಸಂದರ್ಭದಲ್ಲಿ,",
+      "ಜೀವನ ಪರ್ಯಂತ ಪ್ರೀತಿಯ ಶುಭಾರಂಭ ಹಾಗೂ ಒಟ್ಟಾಗಿ ಬಾಳುವ ಹಾರೈಕೆಯೊಂದಿಗೆ",
     ],
     weekday: "ಶನಿವಾರ",
     month: "ಡಿಸೆಂಬರ್",
-    hijriDate: "17 ರಜಬ್ 1448 ಹಿಜ್ರಿ",
+    hijriDate: "17 ರಜಬ್ 1448 ಹಿಜರಿ",
     inshaAllah: "إن شاء الله",
     dateRevealHint: "ಮದುವೆಯ ದಿನಾಂಕವನ್ನು ತಿಳಿಯಲು ಸ್ಪರ್ಶಿಸಿ",
     dateRevealLabel: "ವಿವಾಹದ ದಿನಾಂಕವನ್ನು ನೋಡಿ",
@@ -118,33 +111,26 @@ const translations = {
     valimaTime: "7:30 PM ನಂತರ",
     venue: "ಕ್ರೌನ್ ಪೆವಿಲಿಯನ್ಸ್ – II",
     gate: "ಗೇಟ್ ಸಂಖ್ಯೆ 5, ಪ್ಯಾಲೇಸ್ ಗ್ರೌಂಡ್ಸ್",
-    road: "ಬೆಳ್ಳಾರಿ ರಸ್ತೆ, ಜಯಮಹಲ್",
+    road: "ಬಳ್ಳಾರಿ ರಸ್ತೆ, ಜಯಮಹಲ್",
     city: "ಬೆಂಗಳೂರು – 560006",
     mapLink: "ನಕ್ಷೆ ತೆರೆಯಲು ಇಲ್ಲಿ ಒತ್ತಿರಿ",
-    preWeddingKicker: "ವಿವಾಹದ ದಿನಕ್ಕಿಂತ ಮುಂಚೆ",
     preWeddingTitle: "ವಿವಾಹ ಪೂರ್ವ ಸಂಭ್ರಮ",
-    preWeddingDescription:
-      "ನಮ್ಮ ಆತ್ಮೀಯರು ನಮ್ಮೊಂದಿಗಿರುವಾಗ, ಮದುವೆಯ ಸುಂದರ ಸಂಪ್ರದಾಯಗಳನ್ನು ಸಂಭ್ರಮಿಸಲು ನಾವು ಘಟಪ್ರಭಾದಲ್ಲಿ ಒಂದಾಗುತ್ತೇವೆ.",
-    haldi: "ಹಳದಿ ಸಮಾರಂಭ",
-    mehendi: "ಮೆಹಂದಿಸಂಭ್ರಮ",
-    ghataprabha: "ಘಟಪ್ರಭಾ",
-    familyKicker: "ಪ್ರೀತಿ ಮತ್ತು ಶುಭ ಹಾರೈಕೆಗಳೊಂದಿಗೆ",
-    families: "ನಮ್ಮ ಕುಟುಂಬದವರಿಂದ",
-    familyIntro: "ಆತ್ಮೀಯ ಶುಭಾಶಯಗಳೊಂದಿಗೆ",
-    ajareFamily: "ಅಜಾರೆ ಕುಟುಂಬ",
-    ammanagiFamily: "ಅಮ್ಮನಗಿ ಕುಟುಂಬ",
-    dua:
-      "ಈ ದಾಂಪತ್ಯ ಜೀವನವು ಪ್ರೀತಿ, ಕರುಣೆ, ಸಂತೋಷ ಮತ್ತು ಬರಕತ್‌ನಿಂದ ತುಂಬಿರಲಿ ಎಂದು ಅಲ್ಲಾಹನಲ್ಲಿ ಪ್ರಾರ್ಥಿಸುತ್ತೇವೆ. ಆಮೀನ್.",
-    footer: "ದುಆ ಮತ್ತು ಪ್ರೀತಿಯೊಂದಿಗೆ",
+    preWeddingDescriptionLead:
+      "ನಮ್ಮ ಆತ್ಮೀಯರೊಂದಿಗೆ ಮದುವೆಯ ಸುಂದರ ಸಂಪ್ರದಾಯಗಳನ್ನು ಸಂಭ್ರಮದಿಂದ ಆಚರಿಸಲು ಘಟಪ್ರಭಾದ ನಮ್ಮ ಸ್ವಗೃಹದಲ್ಲಿ ಸೇರುತ್ತೇವೆ",
+    preWeddingLocation: "ಘಟಪ್ರಭಾ",
+    preWeddingDescriptionTail: "ದ ಮನೆಯಲ್ಲಿ ಒಂದಾಗುತ್ತೇವೆ.",
+    haldi: "ಅರಿಷಿಣ",
+    haldiDate: "22/12/2026",
+    mehendi: "ಮೆಹಂದಿ",
+    ceremony: "ಸಮಾರಂಭ",
+    familyKicker: "ದುಆ ಮತ್ತು ಪ್ರೀತಿಯೊಂದಿಗೆ",
+    familyNames: "ಆಜರೆ & ಅಮ್ಮಣಗಿ ಕುಟುಂಬ",
+    dua: "ಈ ದಾಂಪತ್ಯ ಜೀವನಕ್ಕೆ ಅಪಾರ ಪ್ರೀತಿ ಮತ್ತು ಸಂತೋಷವನ್ನು ಅಲ್ಲಾಹನು ಕರುಣಿಸಲಿ.",
+    ameen: "ಆಮೀನ್",
     backToTop: "ಮೇಲಕ್ಕೆ ಹಿಂತಿರುಗಿ",
     playMusic: "ಹಿನ್ನೆಲೆ ಸಂಗೀತವನ್ನು ಪ್ಲೇ ಮಾಡಿ",
     pauseMusic: "ಹಿನ್ನೆಲೆ ಸಂಗೀತವನ್ನು ವಿರಾಮಗೊಳಿಸಿ",
-    musicUnavailable:
-      "ಸಂಗೀತಕ್ಕಾಗಿ ನಿಮ್ಮ ಅನುಮತಿ ಪಡೆದ MP3 ಫೈಲ್ ಅನ್ನು public/audio/wedding-music.mp3 ನಲ್ಲಿ ಇರಿಸಿ.",
-    musicPlaying: "ಹಿನ್ನೆಲೆ ಸಂಗೀತ ಪ್ಲೇ ಆಗುತ್ತಿದೆ",
-    musicPaused: "ಹಿನ್ನೆಲೆ ಸಂಗೀತ ವಿರಾಮದಲ್ಲಿದೆ",
     musicLabel: "ಸಂಗೀತ",
-    musicOn: "ಚಾಲು",
   },
 };
 
@@ -219,8 +205,6 @@ function App() {
   const [isDateRevealed, setIsDateRevealed] = useState(false);
   const [language, setLanguage] = useState("en");
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
-  const [musicAttempted, setMusicAttempted] = useState(false);
-  const [musicUnavailable, setMusicUnavailable] = useState(false);
   const audioRef = useRef(null);
   const t = translations[language];
 
@@ -259,20 +243,13 @@ function App() {
     const audio = audioRef.current;
     if (!audio) return;
 
-    setMusicAttempted(true);
-    setMusicUnavailable(false);
     audio.volume = 0.24;
 
     try {
       audio.play()
-        .then(() => setMusicUnavailable(false))
-        .catch(() => {
-          setIsMusicPlaying(false);
-          setMusicUnavailable(true);
-        });
+        .catch(() => setIsMusicPlaying(false));
     } catch {
       setIsMusicPlaying(false);
-      setMusicUnavailable(true);
     }
   };
 
@@ -289,7 +266,6 @@ function App() {
 
   const handleMusicError = () => {
     setIsMusicPlaying(false);
-    setMusicUnavailable(true);
   };
 
   const openInvitation = () => {
@@ -346,15 +322,8 @@ function App() {
                 aria-pressed={isMusicPlaying}
               >
                 <span aria-hidden="true">{isMusicPlaying ? "♫" : "♪"}</span>
-                {isMusicPlaying ? t.musicOn : t.musicLabel}
+                {t.musicLabel}
               </button>
-              <span className="music-status" aria-live="polite">
-                {musicUnavailable
-                  ? t.musicUnavailable
-                  : musicAttempted
-                    ? isMusicPlaying ? t.musicPlaying : t.musicPaused
-                    : ""}
-              </span>
             </div>
 
             <header className="hero-card">
@@ -467,7 +436,6 @@ function App() {
 
             <section className="events-section section-wrap reveal-on-scroll">
               <div className="section-heading">
-                <span className="section-kicker">{t.preWeddingKicker}</span>
                 <h2>{t.preWeddingTitle}</h2>
                 <Ornament>✧ ❀ ✧</Ornament>
               </div>
@@ -479,7 +447,11 @@ function App() {
                   <span className="celebration-green">❋</span>
                 </div>
 
-                <p className="celebration-description">{t.preWeddingDescription}</p>
+                <p className="celebration-description">
+                  {t.preWeddingDescriptionLead}
+                  <span className="location-highlight">{t.preWeddingLocation}</span>
+                  {t.preWeddingDescriptionTail}
+                </p>
 
                 <div className="celebration-names">
                   <div className="celebration-name haldi-name">
@@ -492,35 +464,26 @@ function App() {
                     <p>{t.mehendi}</p>
                   </div>
                 </div>
-
-                <p className="celebration-location">
-                  <span aria-hidden="true">⌖</span>
-                  {t.ghataprabha}
-                </p>
+                <p className="celebration-ceremony">{t.ceremony}</p>
+                <p className="celebration-haldi-date">{t.haldiDate}</p>
               </div>
             </section>
 
             <section className="family-section section-wrap reveal-on-scroll">
               <div className="section-heading">
                 <span className="section-kicker">{t.familyKicker}</span>
-                <h2>{t.families}</h2>
                 <Ornament>✧ ❀ ✧</Ornament>
               </div>
-
-              <div className="family-card">
-                <p className="family-intro">{t.familyIntro}</p>
-                <div className="family-names">
-                  <p>{t.ajareFamily}</p>
-                  <p>{t.ammanagiFamily}</p>
-                </div>
+              <div className="family-card blessing-card">
+                <p className="family-names">{t.familyNames}</p>
                 <Ornament>❧ ✧ ❧</Ornament>
                 <p className="dua">{t.dua}</p>
+                <p className="blessing-ameen">{t.ameen}</p>
               </div>
             </section>
 
             <footer className="page-footer">
               <p className="arabic-calligraphy">بَارَكَ اللَّهُ لَكُمَا</p>
-              <span>{t.footer}</span>
               <span className="footer-heart">✧</span>
             </footer>
 
