@@ -63,9 +63,10 @@ const translations = {
     haldi: "Haldi",
     haldiDate: "22/12/2026",
     mehendi: "Mehndi",
+    celebrationAnd: "And",
     ceremony: "CEREMONY",
     familyKicker: "With Dua & Love",
-    familyNames: "Ajare & Ammanagi Family",
+    familyNames: "Ajare and Ammanagi Family",
     warmWelcome: "A warm welcome from",
     dua: "May Allah bless this union with endless love and happiness",
     ameen: "Ameen",
@@ -131,7 +132,8 @@ const translations = {
     haldi: "ಅರಿಷಿಣ",
     haldiDate: "22/12/2026",
     mehendi: "ಮೆಹಂದಿ",
-    ceremony: "ಸಮಾರಂಭ",
+    celebrationAnd: "ಮತ್ತು",
+    ceremony: "ಕಾರ್ಯಕ್ರಮ",
     familyKicker: "ದುಆ ಮತ್ತು ಪ್ರೀತಿಯೊಂದಿಗೆ",
     familyNames: "ಆಜರೆ ಮತ್ತು ಅಮ್ಮಣಗಿ ಪರಿವಾರದವರಿಂದ",
     warmWelcome: "ಆದರದ ಸ್ವಾಗತ",
@@ -599,7 +601,7 @@ function App() {
                     <span aria-hidden="true">✿</span>
                     <p>{t.haldi}</p>
                   </div>
-                  <span className="celebration-ampersand" aria-hidden="true">&amp;</span>
+                  <span className="celebration-ampersand" aria-hidden="true">{t.celebrationAnd}</span>
                   <div className="celebration-name mehendi-name">
                     <span aria-hidden="true">❋</span>
                     <p>{t.mehendi}</p>
